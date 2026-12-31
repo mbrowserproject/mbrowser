@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>پخش ویدیو - MBrowser</title>
+</head>
+<body>
+    <h1>{{ video.title }}</h1>
+    <video width="640" height="480" controls>
+        <source src="{{ url_for('mvideo.stream_video', video_id=video.id) }}" type="video/mp4">
+        مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+    </video>
+    <p>آپلود کننده: {{ video.author_name }}</p>
+    <a href="{{ url_for('mvideo.video_platform') }}">بازگشت به لیست ویدیوها</a>
+</body>
+</html>

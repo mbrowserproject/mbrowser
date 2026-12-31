@@ -1,0 +1,86 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  color: #e0e0e0;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.glass-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  padding: 30px 0;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 30px;
+}
+
+header h1 { font-size: 2.5em; background: linear-gradient(90deg, #667eea, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.tool-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tool-card:hover { transform: translateY(-5px); box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4); }
+
+.tool-card h2 { margin-bottom: 16px; color: #a8b5ff; font-size: 1.3em; }
+
+.clock-display { font-size: 3em; font-weight: bold; text-align: center; color: #667eea; margin: 20px 0; letter-spacing: 2px; }
+.jalali-date { text-align: center; font-size: 1.1em; color: #999; }
+
+.calendar-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.calendar-nav button { background: rgba(102, 126, 234, 0.3); border: 1px solid #667eea; color: #fff; padding: 8px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+.calendar-nav button:hover { background: rgba(102, 126, 234, 0.6); }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.calendar-cell { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: rgba(255,255,255,0.05); cursor: pointer; transition: all 0.2s; }
+.calendar-cell:hover { background: rgba(102,126,234,0.4); }
+.calendar-cell.today { background: #667eea; font-weight: bold; }
+
+select, input[type="text"], textarea {
+  width: 100%;
+  padding: 12px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  color: #e0e0e0;
+  font-size: 1em;
+  margin-bottom: 12px;
+}
+textarea { min-height: 100px; resize: vertical; }
+
+.weather-box { padding: 20px; background: rgba(102,126,234,0.15); border-radius: 12px; text-align: center; font-size: 1.2em; min-height: 80px; }
+
+.keypad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0; }
+.keypad button { padding: 18px; background: rgba(102,126,234,0.3); border: 1px solid rgba(102,126,234,0.5); color: #fff; font-size: 1.2em; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+.keypad button:hover { background: rgba(102,126,234,0.6); }
+.keypad button:active { transform: scale(0.95); }
+
+.result-box { padding: 16px; background: rgba(102,126,234,0.2); border-radius: 8px; text-align: center; font-size: 1.5em; font-weight: bold; min-height: 50px; }
+
+.notes-list { margin-top: 16px; }
+.note-item { background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; margin-bottom: 8px; border-right: 3px solid #667eea; }
+.note-item-title { font-weight: bold; color: #a8b5ff; margin-bottom: 4px; }
+.note-actions { margin-top: 8px; }
+.note-actions button { padding: 4px 12px; background: rgba(102,126,234,0.3); border: 1px solid #667eea; color: #fff; border-radius: 4px; cursor: pointer; font-size: 0.9em; margin-left: 6px; }
+
+button { cursor: pointer; }

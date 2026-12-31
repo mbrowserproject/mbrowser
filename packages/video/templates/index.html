@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your Videos</h1>
+<a href="{{ url_for('mvideo.upload') }}">Upload New Video</a>
+<ul>
+{% for video in videos %}
+  <li>
+    {{ video.original_filename }}
+    <a href="{{ url_for('mvideo.stream', video_id=video.id) }}">Stream</a>
+    <form method="POST" action="{{ url_for('mvideo.delete', video_id=video.id) }}" style="display:inline;">
+      {{ csrf_token() }}
+      <button type="submit">Delete</button>
+    </form>
+  </li>
+{% endfor %}
+</ul>
+{% endblock %}

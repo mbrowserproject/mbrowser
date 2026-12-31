@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTools - Web Toolbox</title>
+<link rel="stylesheet" href="{{ url_for('mtools.static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="glass-container">
+  <header><h1>MTools v3</h1><p>Iranian Web Toolbox</p></header>
+  <main class="tools-grid">
+    <!-- Live Iran Clock -->
+    <section class="tool-card" id="clock-widget">
+      <h2>Live Iran Time</h2>
+      <div class="clock-display"><span id="clock-time">--:--:--</span></div>
+      <div class="jalali-date" id="jalali-date">Loading...</div>
+    </section>
+
+    <!-- Jalali Calendar -->
+    <section class="tool-card" id="calendar-widget">
+      <h2>Jalali Calendar</h2>
+      <div class="calendar-nav">
+        <button onclick="mtools.prevMonth()">◀ Prev</button>
+        <span id="cal-month-year">Month Year</span>
+        <button onclick="mtools.nextMonth()">Next ▶</button>
+      </div>
+      <div class="calendar-grid" id="calendar-grid"></div>
+    </section>
+
+    <!-- Weather -->
+    <section class="tool-card" id="weather-widget">
+      <h2>Iran Weather</h2>
+      <select id="city-selector" onchange="mtools.loadWeather()">
+        <option value="tehran">Tehran</option>
+        <option value="mashhad">Mashhad</option>
+        <option value="isfahan">Isfahan</option>
+        <option value="shiraz">Shiraz</option>
+        <option value="tabriz">Tabriz</option>
+        <option value="ahvaz">Ahvaz</option>
+        <option value="rasht">Rasht</option>
+      </select>
+      <div id="weather-display" class="weather-box">Select city</div>
+    </section>
+
+    <!-- Calculator -->
+    <section class="tool-card" id="calculator-widget">
+      <h2>Calculator</h2>
+      <input type="text" id="calc-expression" placeholder="Expression: 2+2*3">
+      <div class="keypad">
+        <button onclick="mtools.calcInput('7')">7</button>
+        <button onclick="mtools.calcInput('8')">8</button>
+        <button onclick="mtools.calcInput('9')">9</button>
+        <button onclick="mtools.calcInput('/')">/</button>
+        <button onclick="mtools.calcInput('4')">4</button>
+        <button onclick="mtools.calcInput('5')">5</button>
+        <button onclick="mtools.calcInput('6')">6</button>
+        <button onclick="mtools.calcInput('*')">*</button>
+        <button onclick="mtools.calcInput('1')">1</button>
+        <button onclick="mtools.calcInput('2')">2</button>
+        <button onclick="mtools.calcInput('3')">3</button>
+        <button onclick="mtools.calcInput('-')">-</button>
+        <button onclick="mtools.calcInput('0')">0</button>
+        <button onclick="mtools.calcClear()">C</button>
+        <button onclick="mtools.calcResult()">=</button>
+        <button onclick="mtools.calcInput('+')">+</button>
+      </div>
+      <div id="calc-result" class="result-box"></div>
+    </section>
+
+    <!-- Notes -->
+    <section class="tool-card" id="notes-widget">
+      <h2>Quick Notes</h2>
+      <input type="text" id="note-title" placeholder="Note title">
+      <textarea id="note-body" placeholder="Note content"></textarea>
+      <button onclick="mtools.saveNote()">Save Note</button>
+      <div id="notes-list" class="notes-list"></div>
+    </section>
+  </main>
+</div>
+<meta name="csrf-token" content="{{ csrf_token }}">
+<script src="{{ url_for('mtools.static', filename='js/mtools.js') }}"></script>
+</body>
+</html>

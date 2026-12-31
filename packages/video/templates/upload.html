@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Upload Video</h1>
+<form method="POST" action="{{ url_for('mvideo.upload') }}" enctype="multipart/form-data">
+  {{ csrf_token() }}
+  <input type="file" name="file" accept=".mp4,.webm,.ogg,.mov">
+  <button type="submit">Upload</button>
+</form>
+<a href="{{ url_for('mvideo.index') }}">Back to list</a>
+{% endblock %}

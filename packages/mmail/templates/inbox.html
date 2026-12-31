@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>MMail Inbox</title></head>
+<body>
+<h2>Inbox — {{ username }}</h2>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for cat, msg in messages %}
+    <div class="alert alert-{{ cat }}">{{ msg }}</div>
+  {% endfor %}
+{% endwith %}
+<table border="1">
+<tr><th>From</th><th>Subject</th><th>Status</th><th>Actions</th></tr>
+{% for email in emails %}
+<tr>
+  <td>{{ email.from }}</td>
+  <td>{{ email.subject }}</td>
+  <td>{{ email.status }}</td>
+  <td>
+    <form method="POST" action="/mmail/trash" style="display:inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="email_id" value="{{ email.id }}">
+      <button type="submit">Trash</button>
+    </form>
+    <form method="POST" action="/mmail/status/{{ email.id }}" style="display:inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="status" value="read">
+      <button type="submit">Mark Read</button>
+    </form>
+  </td>
+</tr>
+{% else %}
+<tr><td colspan="4">No emails.</td></tr>
+{% endfor %}
+</table>
+<a href="/mmail/compose">Compose New</a>
+</body>
+</html>

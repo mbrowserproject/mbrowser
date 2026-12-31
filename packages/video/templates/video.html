@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Video Detail: {{ video.original_filename }}</h1>
+<video controls width="640">
+    <source src="{{ url_for('mvideo.stream', video_id=video.id) }}" type="{{ video.mimetype }}">
+    Your browser does not support the video tag.
+</video>
+<form method="POST" action="{{ url_for('mvideo.delete', video_id=video.id) }}">
+  {{ csrf_token() }}
+  <button type="submit">Delete Video</button>
+</form>
+<a href="{{ url_for('mvideo.index') }}">Back to list</a>
+{% endblock %}

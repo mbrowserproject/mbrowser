@@ -1,0 +1,79 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1e1e1e;
+    color: white;
+    overflow: hidden;
+}
+
+.os-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.taskbar {
+    display: flex;
+    align-items: center;
+    background-color: #2d2d2d;
+    padding: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+    z-index: 10;
+}
+
+.start-menu {
+    font-weight: bold;
+    font-size: 1.2em;
+    margin-right: 20px;
+    cursor: pointer;
+}
+
+.search-bar-container {
+    flex-grow: 1;
+    display: flex;
+}
+
+#url-bar {
+    flex-grow: 1;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+    font-size: 1em;
+}
+
+#go-btn {
+    padding: 8px 20px;
+    border: none;
+    background-color: #0078d4;
+    color: white;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#go-btn:hover {
+    background-color: #005a9e;
+}
+
+.main-content {
+    flex-grow: 1;
+    background-color: #ffffff;
+}
+
+#web-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.window-controls button {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.5em;
+    cursor: pointer;
+    margin-left: 15px;
+}

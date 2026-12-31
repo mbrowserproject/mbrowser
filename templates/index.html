@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBrowser Web OS</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="os-container">
+        <div class="taskbar">
+            <div class="start-menu">MB OS</div>
+            <div class="search-bar-container">
+                <input type="text" id="url-bar" placeholder="Search or type URL...">
+                <button id="go-btn">Go</button>
+            </div>
+            <div class="window-controls">
+                <button class="btn-bookmark">★</button>
+            </div>
+        </div>
+        <div class="main-content">
+            <iframe id="web-frame" src="about:blank"></iframe>
+        </div>
+    </div>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

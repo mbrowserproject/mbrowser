@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>MDrive</title></head><body>
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<p class="{{ category }}">{{ message }}</p>{% endfor %}{% endwith %}
+<form method="post" action="{{ url_for('mdrive.upload_file') }}" enctype="multipart/form-data">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="file" name="file"><button type="submit">بارگذاری</button></form>
+<ul>{% for file in files %}<li>{{ file.name }} ({{ file.size }} bytes) <a href="{{ url_for('mdrive.download_file', filename=file.name) }}">دریافت</a>
+<form method="post" action="{{ url_for('mdrive.delete_file', filename=file.name) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>حذف</button></form></li>{% endfor %}</ul>
+</body></html>
